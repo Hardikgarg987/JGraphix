@@ -30,4 +30,9 @@ public class SimpleGraph implements Graph {
             System.out.println(node + " -> " + adjacencyList.get(node));
         }
     }
+
+    @Override
+    public List<String> getNeighbors(String id) {
+        return adjacencyList.getOrDefault(id, new ArrayList<>());
+    }
 }
