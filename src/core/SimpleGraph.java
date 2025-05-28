@@ -2,19 +2,32 @@ package core;
 
 import java.util.*;
 
+/**
+ * A simple implementation of the Graph interface using adjacency lists.
+ * Supports directed and undirected graphs with weighted edges.
+ */
 public class SimpleGraph implements Graph {
+
     private final Map<String, List<String>> adjacencyList;
     private final Map<String, Map<String, Integer>> weights;
     private final boolean directed;
 
+    /**
+     * Constructs a SimpleGraph.
+     *
+     * @param directed True if the graph is directed; false if undirected.
+     */
     public SimpleGraph(boolean directed) {
         this.directed = directed;
         this.adjacencyList = new HashMap<>();
         this.weights = new HashMap<>();
     }
 
+    /**
+     * Constructs an undirected SimpleGraph by default.
+     */
     public SimpleGraph() {
-        this(false); // default: undirected
+        this(false);
     }
 
     @Override
@@ -25,13 +38,14 @@ public class SimpleGraph implements Graph {
 
     @Override
     public void addEdge(String from, String to) {
-        addEdge(from, to, 1); // default weight = 1
+        addEdge(from, to, 1);
     }
 
     @Override
     public void addEdge(String from, String to, int weight) {
         addNode(from);
         addNode(to);
+
         adjacencyList.get(from).add(to);
         weights.get(from).put(to, weight);
 
@@ -48,7 +62,7 @@ public class SimpleGraph implements Graph {
 
     @Override
     public int getEdgeWeight(String from, String to) {
-        return weights.getOrDefault(from, new HashMap<>()).getOrDefault(to, -1);
+        return weights.getOrDefault(from, Collections.emptyMap()).getOrDefault(to, -1);
     }
 
     @Override
@@ -79,7 +93,6 @@ public class SimpleGraph implements Graph {
 
     @Override
     public int getWeight(String from, String to) {
-        return weights.getOrDefault(from, new HashMap<>()).getOrDefault(to, Integer.MAX_VALUE);
+        return weights.getOrDefault(from, Collections.emptyMap()).getOrDefault(to, Integer.MAX_VALUE);
     }
-
 }
