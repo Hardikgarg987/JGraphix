@@ -1,5 +1,6 @@
 import core.*;
 import algorithms.BFS;
+import algorithms.DFS;
 
 public class Main {
     public static void main(String[] args) {
@@ -12,5 +13,6 @@ public class Main {
 
         graph.display();
         BFS.traverse(graph, "A");
+        DFS.traverse(graph, "A");
     }
 }
