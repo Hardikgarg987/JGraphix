@@ -3,8 +3,9 @@ package algorithms;
 import core.Graph;
 import java.util.*;
 
-public class BFS {
-    public static void traverse(Graph graph, String startNodeId) {
+public class BFS implements TraversalStrategy {
+    @Override
+    public void traverse(Graph graph, String startNodeId) {
         Set<String> visited = new HashSet<>();
         Queue<String> queue = new LinkedList<>();
 

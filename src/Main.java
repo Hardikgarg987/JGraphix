@@ -1,6 +1,5 @@
 import core.*;
-import algorithms.BFS;
-import algorithms.DFS;
+import algorithms.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -12,7 +11,13 @@ public class Main {
         graph.addEdge("C", "E");
 
         graph.display();
-        BFS.traverse(graph, "A");
-        DFS.traverse(graph, "A");
+
+        TraversalContext context = new TraversalContext();
+
+        context.setStrategy(new BFS());
+        context.execute(graph, "A");
+
+        context.setStrategy(new DFS());
+        context.execute(graph, "A");
     }
 }
