@@ -1,21 +1,20 @@
 import core.*;
 import algorithms.*;
-
+import algorithms.CycleDetectionUndirected;
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        Graph dag = new SimpleGraph(true); // Directed Acyclic Graph
+        Graph undirected = new SimpleGraph(false); // undirected
 
-        dag.addEdge("A", "C", 1);
-        dag.addEdge("B", "C", 1);
-        dag.addEdge("C", "D", 1);
-        dag.addEdge("D", "E", 1);
-        dag.addEdge("E", "F", 1);
+        undirected.addEdge("A", "B", 1);
+        undirected.addEdge("B", "C", 1);
+        undirected.addEdge("C", "D", 1);
+        undirected.addEdge("D", "A", 1); // introduces a cycle
 
-        dag.display();
+        undirected.display();
 
-        List<String> sorted = TopologicalSort.sort(dag);
-        System.out.println("\nTopological Sort Order: " + sorted);
+        boolean cycle = CycleDetectionUndirected.hasCycle(undirected);
+        System.out.println("\nCycle in undirected graph: " + cycle);
     }
 }
