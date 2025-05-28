@@ -1,19 +1,23 @@
 package core;
 
-public class Edge {
-    private String source;
-    private String destination;
+public class Edge implements Comparable<Edge> {
+    public String from;
+    public String to;
+    public int weight;
 
-    public Edge(String source, String destination) {
-        this.source = source;
-        this.destination = destination;
+    public Edge(String from, String to, int weight) {
+        this.from = from;
+        this.to = to;
+        this.weight = weight;
     }
 
-    public String getSource() {
-        return source;
+    @Override
+    public int compareTo(Edge other) {
+        return Integer.compare(this.weight, other.weight);
     }
 
-    public String getDestination() {
-        return destination;
+    @Override
+    public String toString() {
+        return from + " --(" + weight + ")--> " + to;
     }
 }

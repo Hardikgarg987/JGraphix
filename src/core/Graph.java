@@ -9,6 +9,7 @@ public interface Graph {
     List<String> getNeighbors(String id);
     int getEdgeWeight(String from, String to);
     Set<String> getAllNodes();
+    int getWeight(String from, String to);
     boolean isDirected();
     void display();
 }

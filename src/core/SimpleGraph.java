@@ -76,4 +76,10 @@ public class SimpleGraph implements Graph {
     public Set<String> getAllNodes() {
         return adjacencyList.keySet();
     }
+
+    @Override
+    public int getWeight(String from, String to) {
+        return weights.getOrDefault(from, new HashMap<>()).getOrDefault(to, Integer.MAX_VALUE);
+    }
+
 }
