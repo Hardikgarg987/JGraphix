@@ -71,4 +71,9 @@ public class SimpleGraph implements Graph {
             System.out.println("]");
         }
     }
+
+    @Override
+    public Set<String> getAllNodes() {
+        return adjacencyList.keySet();
+    }
 }
