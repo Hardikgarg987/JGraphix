@@ -3,36 +3,72 @@ package core;
 import java.util.*;
 
 public class SimpleGraph implements Graph {
-    private Map<String, Node> nodes = new HashMap<>();
-    private Map<String, List<String>> adjacencyList = new HashMap<>();
+    private final Map<String, List<String>> adjacencyList;
+    private final Map<String, Map<String, Integer>> weights;
+    private final boolean directed;
+
+    public SimpleGraph(boolean directed) {
+        this.directed = directed;
+        this.adjacencyList = new HashMap<>();
+        this.weights = new HashMap<>();
+    }
+
+    public SimpleGraph() {
+        this(false); // default: undirected
+    }
 
     @Override
     public void addNode(String id) {
-        if (!nodes.containsKey(id)) {
-            Node node = new Node(id);
-            nodes.put(id, node);
-            adjacencyList.put(id, new ArrayList<>());
-        }
+        adjacencyList.putIfAbsent(id, new ArrayList<>());
+        weights.putIfAbsent(id, new HashMap<>());
     }
 
     @Override
-    public void addEdge(String sourceId, String targetId) {
-        if (!nodes.containsKey(sourceId)) addNode(sourceId);
-        if (!nodes.containsKey(targetId)) addNode(targetId);
-
-        adjacencyList.get(sourceId).add(targetId);
-        adjacencyList.get(targetId).add(sourceId); // Undirected for now
+    public void addEdge(String from, String to) {
+        addEdge(from, to, 1); // default weight = 1
     }
 
     @Override
-    public void display() {
-        for (String node : adjacencyList.keySet()) {
-            System.out.println(node + " -> " + adjacencyList.get(node));
+    public void addEdge(String from, String to, int weight) {
+        addNode(from);
+        addNode(to);
+        adjacencyList.get(from).add(to);
+        weights.get(from).put(to, weight);
+
+        if (!directed) {
+            adjacencyList.get(to).add(from);
+            weights.get(to).put(from, weight);
         }
     }
 
     @Override
     public List<String> getNeighbors(String id) {
         return adjacencyList.getOrDefault(id, new ArrayList<>());
+    }
+
+    @Override
+    public int getEdgeWeight(String from, String to) {
+        return weights.getOrDefault(from, new HashMap<>()).getOrDefault(to, -1);
+    }
+
+    @Override
+    public boolean isDirected() {
+        return directed;
+    }
+
+    @Override
+    public void display() {
+        System.out.println((directed ? "Directed" : "Undirected") + " Graph:");
+        for (String node : adjacencyList.keySet()) {
+            System.out.print(node + " -> ");
+            List<String> neighbors = adjacencyList.get(node);
+            System.out.print("[");
+            for (int i = 0; i < neighbors.size(); i++) {
+                String neighbor = neighbors.get(i);
+                System.out.print(neighbor + "(" + getEdgeWeight(node, neighbor) + ")");
+                if (i != neighbors.size() - 1) System.out.print(", ");
+            }
+            System.out.println("]");
+        }
     }
 }
