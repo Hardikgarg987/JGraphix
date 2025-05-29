@@ -50,4 +50,13 @@ public class Edge implements Comparable<Edge> {
     public String toString() {
         return from + " --(" + weight + ")--> " + to;
     }
+
+    /**
+     * Returns the weight of this edge.
+     *
+     * @return The edge weight.
+     */
+    public int getWeight() {
+        return weight;
+    }
 }
