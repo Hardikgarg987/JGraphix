@@ -1,9 +1,20 @@
 package algorithms;
 
 import core.Graph;
+
 import java.util.*;
 
+/**
+ * Implements Breadth-First Search (BFS) traversal strategy for graphs.
+ */
 public class BFS implements TraversalStrategy {
+
+    /**
+     * Traverses the given graph using BFS starting from the specified node.
+     *
+     * @param graph        The graph to traverse.
+     * @param startNodeId  The starting node ID for the traversal.
+     */
     @Override
     public void traverse(Graph graph, String startNodeId) {
         Set<String> visited = new HashSet<>();
