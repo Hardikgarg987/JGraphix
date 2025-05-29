@@ -2,9 +2,10 @@ package algorithms;
 
 import core.Graph;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-
+import java.util.List;
 /**
  * Depth-First Search (DFS) traversal strategy implementation.
  */
@@ -17,11 +18,13 @@ public class DFS implements TraversalStrategy {
      * @param startNodeId  The node ID to start the traversal from.
      */
     @Override
-    public void traverse(Graph graph, String startNodeId) {
+    public List<String> traverse(Graph graph, String startNodeId) {
         Set<String> visited = new HashSet<>();
+        List<String> order = new ArrayList<>();
         System.out.print("DFS Traversal: ");
         dfsUtil(graph, startNodeId, visited);
         System.out.println();
+        return order;
     }
 
     /**

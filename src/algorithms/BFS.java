@@ -16,18 +16,17 @@ public class BFS implements TraversalStrategy {
      * @param startNodeId  The starting node ID for the traversal.
      */
     @Override
-    public void traverse(Graph graph, String startNodeId) {
+    public List<String> traverse(Graph graph, String startNodeId) {
         Set<String> visited = new HashSet<>();
         Queue<String> queue = new LinkedList<>();
+        List<String> order = new ArrayList<>();
 
         visited.add(startNodeId);
         queue.add(startNodeId);
 
-        System.out.print("BFS Traversal: ");
-
         while (!queue.isEmpty()) {
             String current = queue.poll();
-            System.out.print(current + " ");
+            order.add(current);
 
             for (String neighbor : graph.getNeighbors(current)) {
                 if (!visited.contains(neighbor)) {
@@ -36,7 +35,6 @@ public class BFS implements TraversalStrategy {
                 }
             }
         }
-
-        System.out.println();
+        return order;
     }
 }

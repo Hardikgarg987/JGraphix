@@ -1,7 +1,7 @@
 package algorithms;
 
 import core.Graph;
-
+import java.util.*;
 /**
  * Interface for defining graph traversal strategies like BFS or DFS.
  */
@@ -13,5 +13,5 @@ public interface TraversalStrategy {
      * @param graph        The graph to traverse.
      * @param startNodeId  The ID of the starting node.
      */
-    void traverse(Graph graph, String startNodeId);
+    List<String> traverse(Graph graph, String startNodeId);
 }
