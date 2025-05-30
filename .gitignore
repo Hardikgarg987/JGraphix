@@ -30,3 +30,4 @@ bin/
 
 # Ignore build output folder
 /lib/
+JGraphix.jar
