@@ -1,48 +1,61 @@
+# 📊 JGraphix – Java Graph Library
 
-# JGraphix — Java Graph Library
+![Java](https://img.shields.io/badge/Java-17+-blue.svg)
+![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)
+![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A modular, easy-to-use Java library for creating and working with graphs.  
-Supports common graph algorithms like BFS, DFS, Dijkstra, Prim’s MST, Cycle Detection, and Topological Sort.  
-Designed with simplicity, extensibility, and clear APIs in mind.
-
----
-
-## Features
-
-- Create directed and undirected graphs with weighted edges  
-- Perform Breadth-First Search (BFS) and Depth-First Search (DFS) traversals  
-- Detect cycles in directed and undirected graphs  
-- Compute shortest paths using Dijkstra’s algorithm  
-- Generate Minimum Spanning Trees with Prim’s algorithm  
-- Perform Topological Sorting of Directed Acyclic Graphs (DAGs)  
-- Clean, documented, and tested codebase
+> A clean, extensible, and modular Java library for creating and working with graphs, featuring key algorithms like BFS, DFS, Dijkstra, Prim’s MST, Cycle Detection, and Topological Sort.
 
 ---
 
-## Installation
+## 🎯 Why JGraphix?
 
-1. **Clone the repository:**  
+Unlike bulky libraries or ad-hoc implementations, **JGraphix** is built with:
+
+- 🧩 **Modularity** – Use only what you need  
+- 🧪 **Test Coverage** – Robust JUnit-based unit tests included  
+- 📚 **Simplicity** – Beginner-friendly code and structure  
+- 🧠 **Classic Algorithms** – Implementations of popular graph algorithms  
+- 🛠️ **Extensibility** – Add your own graph algorithms with ease  
+
+---
+
+## 🚀 Features
+
+- ✅ Create **directed** and **undirected** graphs  
+- 🏋️ Supports **weighted edges**  
+- 🔍 Traverse graphs with **BFS** and **DFS**  
+- 🔁 Detect **cycles** in directed & undirected graphs  
+- 🌐 Compute **shortest paths** with **Dijkstra's algorithm**  
+- 🌲 Generate **Minimum Spanning Trees** using **Prim’s algorithm**  
+- 🧮 Perform **Topological Sort** for DAGs  
+- 📦 **Modular**, **well-documented**, and **tested**  
+
+---
+
+## 📥 Installation
+
+1. **Clone the repository**
    ```bash
    git clone https://github.com/your-username/JGraphix.git
    cd JGraphix
    ```
 
-2. **Compile the source code:**  
+2. **Compile the source code**
    ```bash
    javac -d out src/core/*.java src/algorithms/*.java
    ```
 
-3. **(Optional) Run tests:**  
-   If you have JUnit jar downloaded, you can run tests with:  
+3. **(Optional) Run tests** (Make sure JUnit JAR is in the `lib/` folder)
    ```bash
-   java -cp "path-to-junit.jar;out" org.junit.platform.console.ConsoleLauncher --scan-classpath
+   java -cp "lib/junit-platform-console-standalone.jar;out" org.junit.platform.console.ConsoleLauncher --scan-classpath
    ```
 
 ---
 
-## Usage
+## 🧪 Usage Example
 
-Example of creating a simple graph and running BFS traversal:
+Create a simple undirected graph and perform BFS traversal:
 
 ```java
 import core.SimpleGraph;
@@ -50,7 +63,7 @@ import algorithms.BFS;
 
 public class Main {
     public static void main(String[] args) {
-        SimpleGraph graph = new SimpleGraph(false);  // undirected graph
+        SimpleGraph graph = new SimpleGraph(false);  // false = undirected
         graph.addEdge("A", "B");
         graph.addEdge("A", "C");
         graph.addEdge("B", "D");
@@ -63,39 +76,47 @@ public class Main {
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 JGraphix/
 ├── src/
-│   ├── core/          # Graph interface, SimpleGraph implementation, Edge class
-│   ├── algorithms/    # BFS, DFS, Dijkstra, PrimMST, Cycle Detection, Topological Sort
-├── tests/             # JUnit test classes for algorithms and core components
-├── README.md          # This documentation
-└── lib/               # External libraries (e.g., JUnit jars)
+│   ├── core/          # Graph interface, SimpleGraph, Edge class
+│   └── algorithms/    # BFS, DFS, Dijkstra, PrimMST, Cycle Detection, Topological Sort
+├── tests/             # JUnit test classes
+├── lib/               # External JARs (e.g., JUnit)
+├── README.md
+└── LICENSE
 ```
 
 ---
 
-## Contributing
+## 💡 Future Improvements (TODO)
 
-Contributions are welcome! Please:
-
-- Fork the repository  
-- Create your feature branch (`git checkout -b feature/MyFeature`)  
-- Commit your changes (`git commit -am 'Add some feature'`)  
-- Push to the branch (`git push origin feature/MyFeature`)  
-- Open a Pull Request  
+- ⚙️ Support for Kruskal's MST  
+- 📉 Graph visualization via JavaFX or Swing  
+- 🌍 Export/Import from GraphML, JSON, or DOT format  
+- 🧮 More algorithmic support (Bellman-Ford, Floyd-Warshall)  
 
 ---
 
-## License
+## 🤝 Contributing
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+We welcome all contributions! To contribute:
+
+1. Fork the repository  
+2. Create a new branch: `git checkout -b feature/my-feature`  
+3. Make changes and commit: `git commit -am 'Add new feature'`  
+4. Push the branch: `git push origin feature/my-feature`  
+5. Open a Pull Request!  
+
+Please ensure your code is clean and covered by tests.
+
 
 ---
 
-## Contact
+## 👤 Author
 
-Created by **Your Name** — [your.email@example.com]  
-GitHub: [https://github.com/your-username](https://github.com/your-username)
+**HARDIK GARG**  
+📧 hardikgarg987@gmail.com
+🐙 GitHub: [https://github.com/Hardikgarg987](https://github.com/Hardikgarg987)
