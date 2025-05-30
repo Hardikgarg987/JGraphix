@@ -9,25 +9,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit test for the DFS (Depth-First Search) traversal strategy.
- * Verifies that DFS returns a valid traversal order on a sample undirected graph.
- */
 public class DFSTest {
 
-    /**
-     * Tests the DFS traversal starting from node "A" in a predefined undirected graph.
-     *
-     * Graph structure:
-     *     A
-     *    / \
-     *   B   C
-     *  /     \
-     * D       E
-     *
-     * Expected DFS order (one valid path): A → B → D → C → E
-     * Note: DFS order may vary depending on neighbor ordering in the graph implementation.
-     */
     @Test
     public void testDFS() {
         // Create a sample undirected graph
@@ -40,6 +23,9 @@ public class DFSTest {
         DFS dfs = new DFS();
 
         List<String> result = dfs.traverse(graph, "A");
+
+        // We expect DFS order to be: A -> B -> D -> C -> E (one valid DFS path)
+        // Note: DFS traversal order depends on neighbor order, so check accordingly.
 
         // Check the result is not null and contains expected nodes
         assertNotNull(result);
