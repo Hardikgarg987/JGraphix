@@ -32,10 +32,8 @@ public class TopologicalSort {
             }
         }
 
-        // Reverse the stack to get the correct topological order
-        List<String> result = new ArrayList<>(stack);
-        Collections.reverse(result);
-        return result;
+        return new ArrayList<>(stack);  // stack is already in correct topological order
+
     }
 
     /**
