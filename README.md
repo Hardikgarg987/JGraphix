@@ -97,5 +97,5 @@ This project is licensed under the MIT License. See the LICENSE file for details
 
 ## Contact
 
-Created by **Your Name** — [your.email@example.com]  
-GitHub: [https://github.com/your-username](https://github.com/your-username)
+Created by Hardik Garg — hardikgarg987@gmail.com
+GitHub: [https://github.com/Hardikgarg987](https://github.com/Hardikgarg987)
