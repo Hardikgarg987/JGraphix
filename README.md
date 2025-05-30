@@ -12,24 +12,24 @@
 
 Unlike bulky libraries or ad-hoc implementations, **JGraphix** is built with:
 
-- 🧩 **Modularity** – Use only what you need  
-- 🧪 **Test Coverage** – Robust JUnit-based unit tests included  
-- 📚 **Simplicity** – Beginner-friendly code and structure  
-- 🧠 **Classic Algorithms** – Implementations of popular graph algorithms  
-- 🛠️ **Extensibility** – Add your own graph algorithms with ease  
+- 🧩 **Modularity** – Use only what you need
+- 🧪 **Test Coverage** – Robust JUnit-based unit tests included
+- 📚 **Simplicity** – Beginner-friendly code and structure
+- 🧠 **Classic Algorithms** – Implementations of popular graph algorithms
+- 🛠️ **Extensibility** – Add your own graph algorithms with ease
 
 ---
 
 ## 🚀 Features
 
-- ✅ Create **directed** and **undirected** graphs  
-- 🏋️ Supports **weighted edges**  
-- 🔍 Traverse graphs with **BFS** and **DFS**  
-- 🔁 Detect **cycles** in directed & undirected graphs  
-- 🌐 Compute **shortest paths** with **Dijkstra's algorithm**  
-- 🌲 Generate **Minimum Spanning Trees** using **Prim’s algorithm**  
-- 🧮 Perform **Topological Sort** for DAGs  
-- 📦 **Modular**, **well-documented**, and **tested**  
+- ✅ Create **directed** and **undirected** graphs
+- 🏋️ Supports **weighted edges**
+- 🔍 Traverse graphs with **BFS** and **DFS**
+- 🔁 Detect **cycles** in directed & undirected graphs
+- 🌐 Compute **shortest paths** with **Dijkstra's algorithm**
+- 🌲 Generate **Minimum Spanning Trees** using **Prim’s algorithm**
+- 🧮 Perform **Topological Sort** for DAGs
+- 📦 **Modular**, **well-documented**, and **tested**
 
 ---
 
@@ -93,10 +93,10 @@ JGraphix/
 
 ## 💡 Future Improvements (TODO)
 
-- ⚙️ Support for Kruskal's MST  
-- 📉 Graph visualization via JavaFX or Swing  
-- 🌍 Export/Import from GraphML, JSON, or DOT format  
-- 🧮 More algorithmic support (Bellman-Ford, Floyd-Warshall)  
+- ⚙️ Support for Kruskal's MST
+- 📉 Graph visualization via JavaFX or Swing
+- 🌍 Export/Import from GraphML, JSON, or DOT format
+- 🧮 More algorithmic support (Bellman-Ford, Floyd-Warshall)
 
 ---
 
@@ -104,19 +104,18 @@ JGraphix/
 
 We welcome all contributions! To contribute:
 
-1. Fork the repository  
-2. Create a new branch: `git checkout -b feature/my-feature`  
-3. Make changes and commit: `git commit -am 'Add new feature'`  
-4. Push the branch: `git push origin feature/my-feature`  
-5. Open a Pull Request!  
+1. Fork the repository
+2. Create a new branch: `git checkout -b feature/my-feature`
+3. Make changes and commit: `git commit -am 'Add new feature'`
+4. Push the branch: `git push origin feature/my-feature`
+5. Open a Pull Request!
 
 Please ensure your code is clean and covered by tests.
-
 
 ---
 
 ## 👤 Author
 
-**HARDIK GARG**  
+**Hardik Garg**  
 📧 hardikgarg987@gmail.com
 🐙 GitHub: [https://github.com/Hardikgarg987](https://github.com/Hardikgarg987)
