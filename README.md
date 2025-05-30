@@ -99,7 +99,6 @@ JGraphix/
 ├── test/              # JUnit test classes
 ├── lib/               # External JARs (e.g., JUnit)
 ├── README.md
-└── LICENSE
 ```
 
 ---
