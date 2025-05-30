@@ -11,8 +11,25 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit test for the BFS (Breadth-First Search) traversal strategy.
+ * Verifies that BFS returns the correct traversal order on a simple undirected graph.
+ */
 public class BFSTest {
 
+    /**
+     * Tests the BFS traversal starting from node "A" in a predefined graph.
+     *
+     * The graph structure:
+     *
+     *     A
+     *    / \
+     *   B   C
+     *  /     \
+     * D       E
+     *
+     * Expected BFS traversal order: A → B → C → D → E
+     */
     @Test
     public void testBFSTraversal() {
         // Create an undirected graph

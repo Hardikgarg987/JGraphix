@@ -7,8 +7,18 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for detecting cycles in directed graphs using the CycleDetectionDirected class.
+ */
 public class CycleDetectionDirectedTest {
 
+    /**
+     * Tests that a cycle is correctly detected in a directed graph.
+     *
+     * Graph structure:
+     * A → B → C → A
+     * This forms a cycle.
+     */
     @Test
     public void testCycleExists() {
         Graph graph = new SimpleGraph(true);  // directed graph
@@ -21,6 +31,13 @@ public class CycleDetectionDirectedTest {
         assertTrue(CycleDetectionDirected.hasCycle(graph));
     }
 
+    /**
+     * Tests that no cycle is detected in an acyclic directed graph.
+     *
+     * Graph structure:
+     * A → B → C
+     * No cycle present.
+     */
     @Test
     public void testNoCycle() {
         Graph graph = new SimpleGraph(true);

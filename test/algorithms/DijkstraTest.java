@@ -8,8 +8,21 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for the Dijkstra algorithm implementation.
+ * Verifies shortest path calculations from a given source node in a directed graph.
+ */
 public class DijkstraTest {
 
+    /**
+     * Tests shortest path distances from source node "A" in a connected directed graph.
+     *
+     * Graph structure:
+     * A → B (1), A → C (4), B → C (2), B → D (5), C → D (1)
+     *
+     * Expected shortest distances from A:
+     * A = 0, B = 1, C = 3 (via B), D = 4 (via C)
+     */
     @Test
     public void testShortestPaths() {
         Graph graph = new SimpleGraph(true);  // directed graph
@@ -28,6 +41,10 @@ public class DijkstraTest {
         assertEquals(4, distances.get("D"));
     }
 
+    /**
+     * Tests that Dijkstra handles disconnected nodes correctly.
+     * Node "D" is added but not connected to the graph, so its distance should remain Integer.MAX_VALUE.
+     */
     @Test
     public void testDisconnectedGraph() {
         Graph graph = new SimpleGraph(true);
@@ -42,5 +59,4 @@ public class DijkstraTest {
         assertEquals(3, distances.get("C"));
         assertEquals(Integer.MAX_VALUE, distances.get("D"));  // unreachable node
     }
-
 }
