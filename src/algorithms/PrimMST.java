@@ -15,12 +15,18 @@ public class PrimMST {
      * Finds the Minimum Spanning Tree (MST) of the given graph using Prim's algorithm.
      *
      * @param graph The graph (assumed undirected) for which MST is to be computed.
-     * @return A list of edges forming the MST.
+     * @return Edges in the MST, or an empty list for an empty or singleton graph.
+     * @throws IllegalArgumentException for directed or disconnected input
      */
     public static List<Edge> findMST(Graph graph) {
         Set<String> visited = new HashSet<>();
         PriorityQueue<Edge> minHeap = new PriorityQueue<>();
         List<Edge> mst = new ArrayList<>();
+
+        if (graph.isDirected()) {
+            throw new IllegalArgumentException("Prim requires an undirected graph");
+        }
+        if (graph.getAllNodes().isEmpty()) return mst;
 
         // Start with an arbitrary node
         String start = graph.getAllNodes().iterator().next();
@@ -51,6 +57,9 @@ public class PrimMST {
             }
         }
 
+        if (visited.size() != graph.getAllNodes().size()) {
+            throw new IllegalArgumentException("A disconnected graph has no spanning tree");
+        }
         return mst;
     }
 }
