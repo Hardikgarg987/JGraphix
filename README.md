@@ -125,3 +125,21 @@ Please ensure your code is clean and covered by tests.
 **Hardik Garg**  
 📧 hardikgarg987@gmail.com  
 🐙 GitHub: [https://github.com/Hardikgarg987](https://github.com/Hardikgarg987)
+
+## Migrating from hGraph
+
+[The original hGraph project](https://github.com/Hardikgarg987/hGraph) is archived.
+Use `core.IndexedGraph` for fixed integer vertices. This example uses six vertices so index 5 is valid.
+
+```java
+var graph = new core.IndexedGraph(6, false);
+graph.addEdge(0, 4, 5);
+graph.addEdge(4, 5, 2);
+System.out.println(graph.bfs(0));  // [0, 4, 5]
+System.out.println(graph.dijkstra(0)[5]);  // 7
+```
+
+Use dfs(start), getList() and getMatrix() for traversal and snapshots.
+Repeated edges replace the weight. Use weights from 0 through Integer.MAX_VALUE - 1.
+Integer.MAX_VALUE marks missing edges or out-of-range distances. Build a matrix only
+for small graphs. The archived project retains the original printing overloads.

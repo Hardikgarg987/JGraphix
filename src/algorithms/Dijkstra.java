@@ -37,7 +37,10 @@ public class Dijkstra {
 
             for (String neighbor : graph.getNeighbors(current.id)) {
                 int weight = graph.getEdgeWeight(current.id, neighbor);
-                int newDist = distances.get(current.id) + weight;
+                int distance = distances.get(current.id);
+                if (weight < 0) throw new IllegalArgumentException("Negative edge weight");
+                if (distance > Integer.MAX_VALUE - weight) continue;
+                int newDist = distance + weight;
 
                 if (newDist < distances.get(neighbor)) {
                     distances.put(neighbor, newDist);
