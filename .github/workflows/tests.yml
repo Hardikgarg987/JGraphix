@@ -13,4 +13,5 @@ jobs:
           java-version: '17'
           cache: maven
       - run: mvn --batch-mode clean verify
-      - run: java -cp target/classes Main | grep -F 'Total MST Weight: 14'
+      - run: |
+          java -cp target/classes Main | grep -F 'Total MST Weight: 14'
