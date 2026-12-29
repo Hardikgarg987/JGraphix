@@ -1,8 +1,7 @@
 # 📊 JGraphix – Java Graph Library
 
 ![Java](https://img.shields.io/badge/Java-17+-blue.svg) 
-![Build](https://img.shields.io/badge/build-passing-brightgreen.svg) 
-![License](https://img.shields.io/badge/license-MIT-lightgrey.svg) 
+[![Java tests](https://github.com/Hardikgarg987/JGraphix/actions/workflows/tests.yml/badge.svg)](https://github.com/Hardikgarg987/JGraphix/actions/workflows/tests.yml)
 ![Release](https://img.shields.io/github/v/release/Hardikgarg987/JGraphix?style=flat-square)
 
 > A clean, extensible, and modular Java library for creating and working with graphs, featuring key algorithms like BFS, DFS, Dijkstra, Prim’s MST, Cycle Detection, and Topological Sort.
@@ -45,24 +44,14 @@ git clone https://github.com/Hardikgarg987/JGraphix.git
 cd JGraphix
 ```
 
-2. **Compile the source code**
+2. **Compile and test with JDK 17 and Maven 3.8+**
 
-```bash
-javac -d out src/core/*.java src/algorithms/*.java
+```sh
+mvn clean verify
+java -cp target/classes Main
 ```
 
-3. **(Optional) Run tests**  
-Make sure `junit-platform-console-standalone.jar` is in the `lib/` folder.
-
-**On Windows:**
-```bash
-java -cp "lib/junit-platform-console-standalone.jar;out" org.junit.platform.console.ConsoleLauncher --scan-classpath
-```
-
-**On Unix/macOS:**
-```bash
-java -cp "lib/junit-platform-console-standalone.jar:out" org.junit.platform.console.ConsoleLauncher --scan-classpath
-```
+The build includes both `src` and `test` and fails if no tests run. The example prints a minimum spanning tree with total weight 14. The library JAR is written to `target/`.
 
 ---
 
@@ -97,7 +86,7 @@ JGraphix/
 │   ├── core/          # Graph interface, SimpleGraph, Edge class
 │   └── algorithms/    # BFS, DFS, Dijkstra, PrimMST, Cycle Detection, Topological Sort
 ├── test/              # JUnit test classes
-├── lib/               # External JARs (e.g., JUnit)
+├── pom.xml            # Java 17 and JUnit Jupiter
 ├── README.md
 ```
 
