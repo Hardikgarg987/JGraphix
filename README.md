@@ -1,6 +1,6 @@
 # 📊 JGraphix – Java Graph Library
 
-**Try the example with Java 17.** Download and unpack the JAR artifact from a successful [Java tests run](https://github.com/Hardikgarg987/JGraphix/actions/workflows/tests.yml), then run `java -jar jgraphix-1.1.0.jar`. The six-node example prints the selected edges and a total weight of 14.
+**Try the example with Java 17.** Download [jgraphix-1.1.0.jar](https://github.com/Hardikgarg987/JGraphix/releases/download/v1.1.0/jgraphix-1.1.0.jar) from the [public release](https://github.com/Hardikgarg987/JGraphix/releases/tag/v1.1.0), then run `java -jar jgraphix-1.1.0.jar`. The six-node example prints the selected edges and a total weight of 14.
 
 Version 1.1.0 returns an empty tree for empty and singleton graphs. Prim’s algorithm now rejects directed and disconnected input instead of presenting a partial result as a spanning tree.
 
