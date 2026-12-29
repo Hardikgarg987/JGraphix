@@ -14,4 +14,9 @@ jobs:
           cache: maven
       - run: mvn --batch-mode clean verify
       - run: |
-          java -cp target/classes Main | grep -F 'Total MST Weight: 14'
+          java -jar target/jgraphix-1.1.0.jar | grep -F 'Total MST Weight: 14'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jgraphix-1.1.0
+          path: target/jgraphix-1.1.0.jar
+          if-no-files-found: error

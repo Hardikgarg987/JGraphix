@@ -29,4 +29,27 @@ class PrimMSTTest {
         assertEquals(14, totalWeight, "MST total weight should be 14");
         assertEquals(graph.getAllNodes().size() - 1, mst.size(), "MST edge count should be nodes - 1");
     }
+
+    @Test
+    void emptyAndSingletonHaveNoEdges() {
+        Graph g = new SimpleGraph();
+        assertTrue(PrimMST.findMST(g).isEmpty());
+        g.addNode("only");
+        assertTrue(PrimMST.findMST(g).isEmpty());
+    }
+
+    @Test
+    void rejectDisconnectedInputInsteadOfReturningPartialTree() {
+        Graph g = new SimpleGraph();
+        g.addEdge("A", "B");
+        g.addNode("isolated");
+        assertThrows(IllegalArgumentException.class, () -> PrimMST.findMST(g));
+    }
+
+    @Test
+    void rejectDirectedInput() {
+        Graph g = new SimpleGraph(true);
+        g.addEdge("A", "B");
+        assertThrows(IllegalArgumentException.class, () -> PrimMST.findMST(g));
+    }
 }
